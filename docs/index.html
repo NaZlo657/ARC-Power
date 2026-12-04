@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="ARC Power — профили питания Windows, настройки под каждую игру и мониторинг Intel Arc в одном приложении.">
+<title>ARC Power — Your hardware. Under control.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050914;--bg2:#0A1226;--panel:#0E1832;--line:rgba(150,175,230,.14);--text:#EAF0FF;--mut:#93A4CC;--cy:#19B5FF;--vi:#8B2CF5;--am:#FFB347;--gr:#4ADE80;--r:18px;--d:Unbounded,"Segoe UI Variable",system-ui,sans-serif;--b:Onest,"Segoe UI Variable",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.w{width:min(100% - 48px,1160px);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(5,9,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{height:68px;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;font:500 17px var(--d)}
+.brand svg{width:28px;height:28px}.brand span{color:var(--cy);font-weight:400}
+nav{display:flex;gap:26px;margin-left:auto}nav a{font-size:14px;color:var(--mut);transition:color .2s}nav a:hover{color:var(--text)}
+.lang{display:flex;gap:2px;background:var(--panel);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;padding:4px 11px;border-radius:99px;font-size:12px;color:var(--mut);cursor:pointer}
+.lang button.on{background:var(--cy);color:#00111f;font-weight:600}
+.gh{display:flex;gap:8px;align-items:center;font-size:14px}.gh svg{width:18px;height:18px;fill:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:99px;background:linear-gradient(90deg,var(--cy),#6E7BFF);color:#00111f;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(25,181,255,.3)}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--cy);box-shadow:none}
+.hero{position:relative;padding:72px 0 96px;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-10%;top:-10%;width:900px;height:900px;background:radial-gradient(circle,rgba(139,44,245,.2),rgba(25,181,255,.08) 45%,transparent 68%);pointer-events:none}
+.hero .w{display:grid;grid-template-columns:1fr 480px;gap:56px;align-items:center;position:relative}
+h1{font:500 clamp(40px,5.4vw,68px)/1.06 var(--d);letter-spacing:-.04em;margin:0}
+h1 em{display:block;font-style:normal;color:var(--mut)}
+.lead{max-width:480px;font-size:18px;color:var(--mut);margin:26px 0 34px}
+.acts{display:flex;gap:14px;flex-wrap:wrap}
+.meta{margin-top:30px;color:var(--mut);font-size:13px;display:flex;gap:20px;flex-wrap:wrap}
+.meta i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gr);margin-right:8px}
+.gauge{position:relative;background:linear-gradient(160deg,rgba(20,34,72,.85),rgba(9,16,36,.9));border:1px solid var(--line);border-radius:28px;padding:26px 26px 22px;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.gt{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.gt b{font-weight:500;color:var(--gr)}
+.dial{position:relative;width:100%;aspect-ratio:1;max-width:380px;margin:4px auto 0}
+.dial svg{width:100%;height:100%}
+.dial .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big{font:500 clamp(64px,10vw,92px)/1 var(--d);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.big small{font-size:.32em;color:var(--cy);margin-left:4px;letter-spacing:0}
+.pn{margin-top:8px;font-size:15px}.pn span{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
+.stats div{background:rgba(5,9,20,.55);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats small{display:block;color:var(--mut);font-size:11px}.stats b{font:500 16px var(--d);font-variant-numeric:tabular-nums}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pr button{cursor:pointer;border:1px solid var(--line);background:none;border-radius:12px;padding:10px 4px;font-size:13px;transition:all .25s}
+.pr button small{display:block;color:var(--mut);font-size:11px}
+.pr button:hover{border-color:rgba(25,181,255,.5)}
+.pr button[aria-pressed=true]{background:rgba(25,181,255,.12);border-color:var(--cy)}
+section{padding:112px 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
+h2{font:500 clamp(30px,4vw,48px)/1.1 var(--d);letter-spacing:-.035em;margin:0}
+.sh p,.col p{color:var(--mut);font-size:17px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ul li{display:flex;gap:12px;color:#C9D6F2;font-size:15px}.ul li:before{content:"";flex:none;width:18px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.app{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.app:last-child{border:0}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:500 16px var(--d);flex:none}
+.app div{flex:1;min-width:0}.app b{display:block;font-weight:500}.app small{color:var(--mut);font-size:13px}
+.tag{font-size:13px;padding:5px 12px;border-radius:99px;background:rgba(25,181,255,.12);color:#9FD8FF;white-space:nowrap}
+.tag.live{background:rgba(255,179,71,.14);color:var(--am)}
+.scene{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#14083a 0%,#5a1b8a 42%,#ff7a59 62%,#ffb347 64%,#0a0f26 64.5%)}
+.scene:before{content:"";position:absolute;left:0;right:0;bottom:36%;height:24%;background:repeating-linear-gradient(90deg,#0a0f26 0 22px,transparent 22px 30px,#0a0f26 30px 70px,transparent 70px 76px);clip-path:polygon(0 60%,8% 20%,16% 45%,26% 0,36% 38%,48% 10%,60% 50%,72% 5%,84% 40%,100% 15%,100% 100%,0 100%)}
+.scene:after{content:"";position:absolute;inset:64% 0 0;background:repeating-linear-gradient(90deg,rgba(25,181,255,.18) 0 1px,transparent 1px 48px),linear-gradient(#0a0f26,#050914)}
+.hud{position:absolute;left:20px;top:20px;z-index:2;min-width:210px;padding:16px 18px;border-radius:14px;background:rgba(5,9,20,.72);backdrop-filter:blur(10px);border:1px solid var(--line);transition:opacity .3s,transform .3s}
+.hud.off{opacity:0;transform:translateY(-8px)}
+.hud .f{font:500 54px/1 var(--d);letter-spacing:-.04em}.hud .f small{font-size:14px;color:var(--cy);margin-left:6px}
+.hud dl{margin:12px 0 0;display:grid;grid-template-columns:auto auto;gap:4px 22px;font-size:13px;color:var(--mut)}
+.hud dd{margin:0;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.key{position:absolute;right:16px;bottom:16px;z-index:2;cursor:pointer;border:1px solid var(--line);background:rgba(5,9,20,.8);border-radius:10px;padding:8px 14px;font-size:13px}
+.key:hover{border-color:var(--cy)}
+.chart{padding:22px}.chart svg{width:100%;height:auto;display:block}
+.leg{display:flex;gap:20px;font-size:13px;color:var(--mut);margin-bottom:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.t{padding:30px;grid-column:span 3}.t.s{grid-column:span 2}
+.t h3{font:500 20px var(--d);letter-spacing:-.02em;margin:0 0 12px}.t p{margin:0;color:var(--mut);font-size:15px}
+.bar{height:8px;border-radius:9px;background:rgba(150,175,230,.14);margin:22px 0 8px;overflow:hidden}.bar i{display:block;height:100%;width:68%;border-radius:9px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.pc{font:500 36px var(--d);color:var(--cy)}
+dl.cp{margin:0}.cp div{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}.cp dt{color:var(--mut)}.cp dd{margin:0}
+.note{margin-top:28px;padding:20px 24px;border-radius:var(--r);background:var(--panel);border-left:3px solid var(--am);color:var(--mut);font-size:14px}
+.cta{text-align:center;padding:130px 0;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;left:50%;top:50%;width:900px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(25,181,255,.16),transparent 65%)}
+.cta .w{position:relative}.cta h2{max-width:720px;margin:0 auto 20px}.cta p{color:var(--mut);max-width:520px;margin:0 auto 36px;font-size:17px}.cta .acts{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;gap:24px;align-items:center;flex-wrap:wrap}footer .brand{font-size:15px;color:var(--text)}footer a:hover{color:var(--text)}.sp{margin-left:auto;display:flex;gap:22px}
+@media(max-width:980px){.hero .w,.two,.sh{grid-template-columns:1fr;gap:40px}.t,.t.s{grid-column:span 6}nav{display:none}.lang{margin-left:auto}}
+@media(max-width:560px){.pr{grid-template-columns:1fr 1fr}.gh span{display:none}.cp div{grid-template-columns:1fr;gap:4px}section{padding:80px 0}.hud{transform:scale(.8);transform-origin:top left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8.9 23.1A10 10 0 1 1 23.1 23.1" fill="none" stroke="#19B5FF" stroke-width="2.6" stroke-linecap="round"/><path d="M16 16l5.5-5.5" stroke="#EAF0FF" stroke-width="2.2" stroke-linecap="round"/></svg>ARC<span>Power</span></a>
+<nav><a href="#apps" data-k="n1"></a><a href="#overlay" data-k="n2"></a><a href="#tools" data-k="n3"></a><a href="#compat" data-k="n4"></a></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="ru" class="on">RU</button><button data-l="en">EN</button></div>
+<a class="gh" href="https://github.com/NaZlo657/ARC-Power"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="w">
+<div>
+<h1><span data-k="h1a"></span><em data-k="h1b"></em></h1>
+<p class="lead" data-k="lead"></p>
+<div class="acts"><a class="btn" href="https://github.com/NaZlo657/ARC-Power" data-k="c1"></a><a class="btn ghost" href="#apps" data-k="c2"></a></div>
+<div class="meta"><span><i></i>Open source</span><span>Windows x64</span><span data-k="loc"></span></div>
+</div>
+<div class="gauge">
+<div class="gt"><span data-k="gt"></span><b data-k="demo"></b></div>
+<div class="dial">
+<svg viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#19B5FF"/><stop offset="1" stop-color="#8B2CF5"/></linearGradient></defs>
+<g id="ticks" stroke="rgba(150,175,230,.35)" stroke-width="2" stroke-linecap="round"></g>
+<circle id="trk" cx="200" cy="200" r="150" fill="none" stroke="rgba(150,175,230,.12)" stroke-width="16" stroke-linecap="round" transform="rotate(135 200 200)"/>
+<circle id="arc" cx="200" cy="200" r="150" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round" transform="rotate(135 200 200)"/>
+<circle id="knob" r="9" fill="#EAF0FF" stroke="#0A1226" stroke-width="4"/></svg>
+<div class="c"><div class="big"><span id="w">0</span><small>W</small></div><div class="pn"><b id="pc">AC-2</b> <span id="pnm"></span></div></div>
+</div>
+<div class="stats"><div><small data-k="s1"></small><b id="s1">–</b></div><div><small data-k="s2"></small><b id="s2">–</b></div><div><small>FPS</small><b id="s3">–</b></div></div>
+<div class="pr" id="pr"></div>
+</div>
+</div></div>
+
+<section id="apps"><div class="w two">
+<div class="col"><h2 data-k="a1"></h2><p style="margin-top:20px" data-k="a2"></p>
+<ul class="ul"><li data-k="a3"></li><li data-k="a4"></li><li data-k="a5"></li></ul></div>
+<div class="card">
+<div class="app"><div class="ico" style="background:linear-gradient(145deg,#1F6C91,#151C3B)">S</div><div><b>Steam</b><small data-k="bg"></small></div><span class="tag">DC-1 · <u data-k="p1"></u></span></div>
+<div class="app"><div class="ico" style="background:linear-gradient(145deg,#a58a1d,#3a2a0c)">C</div><div><b>Cyberpunk 2077</b><small data-k="gm"></small></div><span class="tag live">AC-1 · <u data-k="p3"></u></span></div>
+<div class="app"><div class="ico" style="background:linear-gradient(145deg,#4a4f66,#1a1d2c)">E</div><div><b>Epic Games</b><small data-k="bg"></small></div><span class="tag">DC-1 · <u data-k="p1"></u></span></div>
+<div class="app"><div class="ico" style="background:linear-gradient(145deg,#784B29,#21172B)">R</div><div><b>Red Dead Redemption 2</b><small data-k="gm"></small></div><span class="tag live">AC-1 · <u data-k="p3"></u></span></div>
+</div></div></section>
+
+<section id="overlay"><div class="w two">
+<div class="scene" id="scene"><div class="hud" id="hud"><div class="f"><span id="fps">118</span><small>FPS</small></div>
+<dl><dt>1% low</dt><dd id="lo">86</dd><dt data-k="ft"></dt><dd id="ms">8.5 ms</dd><dt>CPU</dt><dd>42% · 3.8 GHz</dd><dt>GPU</dt><dd><span id="gl">76</span>% · 38 W</dd></dl></div>
+<button class="key" id="key" aria-pressed="true">Ctrl + Shift + O</button></div>
+<div class="col"><h2 data-k="o1"></h2><p style="margin-top:20px" data-k="o2"></p>
+<ul class="ul"><li data-k="o3"></li><li data-k="o4"></li></ul></div></div></section>
+
+<section><div class="w">
+<div class="sh"><h2 data-k="m1"></h2><p data-k="m2"></p></div>
+<div class="card chart"><div class="leg"><span><i style="background:#19B5FF"></i>GPU</span><span><i style="background:#8B2CF5"></i>CPU</span><span style="margin-left:auto" data-k="demo"></span></div>
+<svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-label="GPU / CPU"><defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19B5FF" stop-opacity=".35"/><stop offset="1" stop-color="#19B5FF" stop-opacity="0"/></linearGradient></defs>
+<g stroke="rgba(150,175,230,.1)"><path d="M0 47H600M0 95H600M0 142H600"/></g>
+<path id="ga" fill="url(#fa)"/><path id="gl2" fill="none" stroke="#19B5FF" stroke-width="2.5" stroke-linejoin="round"/><path id="cl" fill="none" stroke="#8B2CF5" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+</div></section>
+
+<section id="tools"><div class="w">
+<div class="sh"><h2 data-k="t0"></h2><p data-k="t00"></p></div>
+<div class="grid">
+<div class="card t"><div class="pc">68%</div><div class="bar"><i></i></div><h3 data-k="t1"></h3><p data-k="t1p"></p></div>
+<div class="card t"><h3 data-k="t2"></h3><p data-k="t2p"></p><div style="margin-top:22px;display:flex;gap:8px;flex-wrap:wrap"><span class="tag">Vulkan Runtime</span><span class="tag">DXVK</span><span class="tag">Graphics driver</span></div></div>
+<div class="card t s"><h3 data-k="t3"></h3><p data-k="t3p"></p></div>
+<div class="card t s"><h3 data-k="t4"></h3><p data-k="t4p"></p></div>
+<div class="card t s"><h3 data-k="t5"></h3><p data-k="t5p"></p></div>
+</div></div></section>
+
+<section id="compat"><div class="w two">
+<div class="col"><h2 data-k="k0"></h2><div class="note" data-k="kn"></div></div>
+<dl class="cp">
+<div><dt data-k="k1"></dt><dd>Windows · x64</dd></div>
+<div><dt data-k="k2"></dt><dd>Microsoft Edge WebView2 Runtime</dd></div>
+<div><dt data-k="k3"></dt><dd data-k="k3v"></dd></div>
+<div><dt data-k="k4"></dt><dd data-k="k4v"></dd></div>
+<div><dt data-k="k5"></dt><dd data-k="k5v"></dd></div></dl>
+</div></section>
+
+<section class="cta"><div class="w"><h2 data-k="z1"></h2><p data-k="z2"></p>
+<div class="acts"><a class="btn" href="https://github.com/NaZlo657/ARC-Power" data-k="c3"></a><a class="btn ghost" href="https://github.com/NaZlo657/ARC-Power/issues" data-k="c4"></a></div></div></section>
+</main>
+<footer><div class="w"><a class="brand" href="#top">ARC<span>Power</span></a><span data-k="ft2"></span>
+<div class="sp"><a href="https://github.com/NaZlo657/ARC-Power">GitHub</a><a href="https://github.com/NaZlo657/ARC-Power/releases">Releases</a><a href="https://github.com/NaZlo657/ARC-Power/blob/main/LICENSE">MIT License</a></div></div></footer>
+
+<script>
+const T={ru:{n1:"Игры",n2:"Оверлей",n3:"Инструменты",n4:"Совместимость",h1a:"Твоё железо.",h1b:"Под контролем.",lead:"Профили питания Windows, настройки под каждую игру и мониторинг Intel Arc — в одном приложении.",c1:"Открыть на GitHub",c2:"Что внутри",loc:"Всё работает локально",gt:"Выбери профиль",demo:"Демо-данные",s1:"CPU частота",s2:"Загрузка GPU",a1:"Каждой игре — свой профиль.",a2:"Привяжи профиль к игре или программе. Когда процесс запускается, ARC Power сам применяет нужные настройки.",a3:"Поиск игр в Steam, Epic Games и Rockstar",a4:"Или добавь приложение вручную",a5:"Лаунчеры в фоне — на экономичном профиле, игры — на производительном",bg:"Фоновое приложение",gm:"Игровой процесс",p1:"Офис",p3:"Игры",o1:"Цифры прямо в игре.",o2:"FPS, 1% low, время кадра, загрузка и частоты CPU и GPU. Показывай и скрывай оверлей горячей клавишей — попробуй справа.",o3:"Сам выбираешь метрики, положение и вид",o4:"Работает поверх игры, не сворачивая её",ft:"Кадр",m1:"Видно, что делает железо.",m2:"Телеметрия Intel Arc зависит от драйвера и устройства. Дополнительные датчики можно подключить через общую память HWiNFO.",t0:"Ещё контроль — когда он нужен.",t00:"Несколько точечных инструментов вместо сложного тюнинг-комбайна.",t1:"Калибровка профилей",t1p:"Серия тестов поможет оценить настройки профиля. Ноутбук должен быть подключён к сети.",t2:"Управление DXVK",t2p:"Установка и откат DXVK для игр на DirectX 9, 10 и 11. Исходные файлы возвращаются при удалении слоя.",t3:"Диагностические отчёты",t3p:"Экспорт отчёта для разбора проблем. Проверь содержимое перед отправкой: там могут быть данные об оборудовании и журналы.",t4:"Свой язык",t4p:"Русский, английский или собственный JSON-перевод.",t5:"Профили AC и DC",t5p:"Отдельные профили для батареи и сети, переключение автоматически.",k0:"Сделано для ноутбуков на Windows.",kn:"ARC Power — независимый проект сообщества, не продукт Intel. Часть функций и показаний зависит от модели ноутбука, процессора, драйвера и доступных системных интерфейсов. Права администратора нужны для функций, меняющих настройки Windows. Актуальные требования смотри в README.",k1:"Система",k2:"Интерфейс",k3:"Изменения системы",k3v:"Права администратора",k4:"Телеметрия Intel Arc",k4v:"Совместимый драйвер и API Intel",k5:"Доп. датчики",k5v:"Общая память HWiNFO — по желанию",z1:"Забери контроль над питанием.",z2:"Изучи код, скачай актуальный релиз и помоги решить, каким будет ARC Power дальше.",c3:"Проект на GitHub",c4:"Сообщить о проблеме",ft2:"Независимый open-source проект.",pn:["Офис","Мобильная","Игры","Работа / ИИ"],src:["Батарея","Батарея","От сети","От сети"]},
+en:{n1:"Games",n2:"Overlay",n3:"Tools",n4:"Compatibility",h1a:"Your hardware.",h1b:"Under control.",lead:"Windows power profiles, per-game settings and Intel Arc monitoring in one focused desktop app.",c1:"View on GitHub",c2:"See what's inside",loc:"Runs locally",gt:"Pick a profile",demo:"Sample data",s1:"CPU clock",s2:"GPU load",a1:"Let each game have its own setup.",a2:"Link a profile to a game or app. When the process starts, ARC Power applies the profile you chose.",a3:"Scan Steam, Epic Games and Rockstar libraries",a4:"Or add an application manually",a5:"Launchers stay on a light profile, games run on a fast one",bg:"Background app",gm:"Game process",p1:"Office",p3:"Gaming",o1:"Useful numbers, right in the game.",o2:"FPS, 1% low, frame time, CPU and GPU load and clocks. Show or hide the overlay with a hotkey — try it on the right.",o3:"Choose the metrics, placement and look",o4:"Sits on top of the game without minimizing it",ft:"Frame",m1:"See what your hardware is doing.",m2:"Intel Arc readings depend on your driver and device. Extra sensors can be added through HWiNFO shared memory.",t0:"More control, when you need it.",t00:"A few focused tools instead of a complicated tuning suite.",t1:"Profile calibration",t1p:"A sequence of tests helps evaluate profile settings. The laptop must be connected to AC power.",t2:"DXVK management",t2p:"Install or roll back DXVK for DirectX 9, 10 and 11 games. Original files return when the layer is removed.",t3:"Diagnostic reports",t3p:"Export a report for troubleshooting. Review it before sharing: it can include hardware details and logs.",t4:"Your language",t4p:"English, Russian or your own JSON translation.",t5:"AC and DC profiles",t5p:"Separate profiles for battery and plugged-in use, switched automatically.",k0:"Made for Windows laptops.",kn:"ARC Power is an independent community project, not an Intel product. Some controls and readings depend on the laptop model, CPU, graphics driver and available system interfaces. Administrator access is requested for features that change Windows settings. Check the README for current requirements.",k1:"Operating system",k2:"App interface",k3:"System changes",k3v:"Administrator permissions",k4:"Intel Arc telemetry",k4v:"Compatible driver and Intel APIs",k5:"Extra sensors",k5v:"HWiNFO shared memory · optional",z1:"Take control of your power profile.",z2:"Explore the code, grab the latest release and help shape what ARC Power becomes next.",c3:"View project on GitHub",c4:"Report an issue",ft2:"An independent open-source project.",pn:["Office","Mobile perf.","Gaming","Work / AI"],src:["Battery","Battery","Plugged in","Plugged in"]}};
+const P=[{c:"DC-1",w:15,g:2.1,l:28,f:54},{c:"DC-2",w:28,g:3.0,l:52,f:78},{c:"AC-1",w:65,g:4.6,l:86,f:118},{c:"AC-2",w:45,g:3.8,l:64,f:96}];
+const $=id=>document.getElementById(id),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let L="ru",cur=3,shown=0;
+const R=150,C=2*Math.PI*R,A=C*.75,MAX=80,arc=$("arc");
+$("trk").setAttribute("stroke-dasharray",A+" "+C);arc.setAttribute("stroke-dasharray","0 "+C);
+for(let i=0;i<=30;i++){const a=(135+i*9)*Math.PI/180,r1=172,r2=i%5?178:184;ticks.insertAdjacentHTML("beforeend",`<line x1="${200+r1*Math.cos(a)}" y1="${200+r1*Math.sin(a)}" x2="${200+r2*Math.cos(a)}" y2="${200+r2*Math.sin(a)}"/>`)}
+function draw(v){const f=v/MAX,a=(135+270*f)*Math.PI/180;arc.setAttribute("stroke-dasharray",Math.max(.1,A*f)+" "+C);knob.setAttribute("cx",200+R*Math.cos(a));knob.setAttribute("cy",200+R*Math.sin(a));$("w").textContent=Math.round(v)}
+function tween(to,ms){const from=shown,t0=performance.now();ms=rm?0:ms;(function s(t){const k=ms?Math.min(1,(t-t0)/ms):1,e=1-Math.pow(1-k,3);shown=from+(to-from)*e;draw(shown);if(k<1)requestAnimationFrame(s)})(t0)}
+function pick(i,ms=900){cur=i;const p=P[i];tween(p.w,ms);$("pc").textContent=p.c;$("pnm").textContent="· "+T[L].pn[i];$("s1").textContent=p.g.toFixed(1)+" GHz";$("s2").textContent=p.l+"%";$("s3").textContent=p.f;document.querySelectorAll("#pr button").forEach((b,j)=>b.setAttribute("aria-pressed",j==i))}
+function build(){pr.innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${i==cur}">${p.c}<small>${T[L].pn[i]}</small></button>`).join("");document.querySelectorAll("#pr button").forEach(b=>b.onclick=()=>pick(+b.dataset.i,700))}
+function lang(l){L=l;document.documentElement.lang=l;document.querySelectorAll("[data-k]").forEach(e=>e.textContent=T[l][e.dataset.k]);document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l==l));build();$("pnm").textContent="· "+T[l].pn[cur]}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>lang(b.dataset.l));
+lang("ru");pick(cur,1600);
+/* overlay */
+const hud=$("hud"),key=$("key");
+function toggle(){const on=hud.classList.toggle("off");key.setAttribute("aria-pressed",!on)}
+key.onclick=toggle;
+addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()=="o"){e.preventDefault();toggle()}});
+/* chart */
+const N=60,g=[],c=[];let t=0;
+const smp=()=>{t++;g.push(60+22*Math.sin(t/7)+10*Math.sin(t/2.3)+Math.random()*6);c.push(38+14*Math.sin(t/11+1)+7*Math.sin(t/3.1)+Math.random()*5)};
+for(let i=0;i<N;i++)smp();
+const pts=a=>a.map((v,i)=>`${i?"L":"M"}${(i/(N-1)*600).toFixed(1)} ${(190-v*1.7).toFixed(1)}`).join("");
+function plot(){const a=pts(g);$("gl2").setAttribute("d",a);$("ga").setAttribute("d",a+"L600 190L0 190Z");$("cl").setAttribute("d",pts(c))}
+plot();
+if(!rm)setInterval(()=>{g.shift();c.shift();smp();plot()},900);
+/* live numbers */
+if(!rm)setInterval(()=>{const f=P[2].f+Math.round((Math.random()-.5)*8);$("fps").textContent=f;$("lo").textContent=f-32+Math.round(Math.random()*3);$("ms").textContent=(1000/f).toFixed(1)+" ms";$("gl").textContent=74+Math.round(Math.random()*5)},800);
+</script>
+</body>
+</html>
