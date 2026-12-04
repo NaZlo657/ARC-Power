@@ -1,0 +1,55 @@
+name: Сообщить об ошибке
+description: Сообщите о проблеме в ARC Power
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не прикладывайте пароли, токены, личные пути или необработанные диагностические архивы.
+  - type: input
+    id: app-version
+    attributes:
+      label: Версия ARC Power или commit
+      placeholder: Например, 0.1.0 или короткий hash commit
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Оборудование и драйвер
+      description: Укажите CPU, GPU и версию графического драйвера.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: 1. Открыть... 2. Нажать...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактическое поведение
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Дополнительные сведения
+      description: Скриншоты и дополнительные детали (без личных данных).
+    validations:
+      required: false

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru" data-theme="intel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC Power</title>
+<!-- Remix Icon: сначала локальная копия (ui/remixicon, см. get-icons.ps1), иначе CDN -->
+<link rel="stylesheet" href="remixicon/remixicon.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8.9 23.1A10 10 0 1 1 23.1 23.1" fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linecap="round"/><path d="M16 16l5.5-5.5" stroke="var(--tx)" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <div class="bt"><b>ARC</b><span>Power</span></div>
+    </div>
+    <div id="nav1"></div>
+    <div class="grow"></div>
+    <div id="nav2"></div>
+  </aside>
+  <div class="wrap">
+    <div class="phw"><div class="ph"><h1 id="title"></h1><div class="pa" id="pa"></div></div></div>
+    <main id="main"><div id="view"></div></main>
+  </div>
+</div>
+<div id="modal"><div class="dlg" id="m-box"><h3 id="m-t"></h3><div id="m-b"></div><div class="actions" id="m-a"></div></div></div>
+<div id="toast"></div>
+<script src="i18n.js"></script>
+<script src="core.js"></script>
+<script src="calib.js"></script>
+<script src="pages.js"></script>
+<script>window.arcSyncNativeLanguage?.(); send({cmd: 'ready'});</script>
+</body>
+</html>

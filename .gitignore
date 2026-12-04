@@ -1,0 +1,26 @@
+# .NET build outputs
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+TestResults/
+
+# IDE and local workspace files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Locally downloaded icon font files (can be recreated with get-icons.ps1)
+/ui/remixicon/
