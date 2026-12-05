@@ -4,11 +4,11 @@
 
 **Power, Thermal & Hybrid Core Optimizer for Intel® Core™ Ultra & Intel® Arc™ Laptops**
 
-[![Release](https://img.shields.io/github/v/release/L1epie/ARC-Power?include_prereleases&style=for-the-badge&color=0095FF)](https://github.com/L1epie/ARC-Power/releases/latest)
-[![Platform](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=for-the-badge&logo=windows)](https://github.com/L1epie/ARC-Power)
+[![Release](https://img.shields.io/github/v/release/NaZlo657/ARC-Power?include_prereleases&style=for-the-badge&color=0095FF)](https://github.com/NaZlo657/ARC-Power/releases/latest)
+[![Platform](https://img.shields.io/badge/Windows%2011-x64-0078D4?style=for-the-badge&logo=windows)](https://github.com/NaZlo657/ARC-Power)
 [![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
-🌐 **[Download Website](https://L1epie.github.io/ARC-Power/)** · 📦 **[Releases](https://github.com/L1epie/ARC-Power/releases/latest)** · 🇷🇺 **[Русская версия](README.ru.md)**
+🌐 **[Download Website](https://nazlo657.github.io/ARC-Power/)** · 📦 **[Releases](https://github.com/NaZlo657/ARC-Power/releases/latest)**
 
 </div>
 
